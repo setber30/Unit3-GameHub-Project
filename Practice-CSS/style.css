@@ -1,0 +1,94 @@
+/* Community Garden Open Day · Individual CSS performance task · 100 points
+   Use Preview / your browser to view target.html, then return to index.html.
+   Edit only this file. Test your work by refreshing index.html. */
+
+/* STEP 1 · Page and colors (25 points)
+   Define --accent, --paper, --text and --line in :root.
+   Light background, dark readable text, green accent.
+   Use var() for the page background and reuse the accent.
+   Remove body margin. Choose a font stack ending in sans-serif.
+   The header and main: centered, max 900px, with 20px side padding. */
+
+:root {
+  --accent: green;
+  --paper: rgb(205, 205, 205);
+  --text: black;
+  --line: green;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--paper);
+  color: var(--text);
+}
+header, main {
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 20px;
+}
+
+
+/* STEP 2 · Menu (20 points)
+   .menu: one row, vertically centered, with 12px between items.
+   Make all links inside it readable.
+   Turn only the direct links (Activities and Daily plan) into green
+   pill buttons with readable text. Leave Plan your visit a plain link. */
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.menu a {
+  color: black;
+}
+.menu > a {
+  background-color: green;
+  color: white;
+  padding: 8px;
+  border-radius: 50px;
+  text-decoration: none;
+}
+
+
+
+
+/* STEP 3 · Activity cards (30 points)
+   Give every .activity a visible border, rounded corners, and
+   20px of padding. Use the accent for .tag.
+   Make .activities a grid: two equal columns and one 18px gap rule.
+   Make only .featured span both columns. */
+
+.activity {
+  border: 2px solid;
+  border-radius: 50px;
+  padding: 20px;
+}
+.tag {
+  color: var(--accent);
+}
+.activities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.featured {
+  grid-column: 1 / -1;
+}
+
+
+/* STEP 4 · Hover and keyboard (25 points)
+   Lift an activity card 5px on hover. Ease up AND back down in 0.2s.
+   When a Save a spot link receives keyboard focus, show a 3px
+   accent outline. Test using Tab. */
+
+.activity:hover {
+  transform: translateY(-5px);
+
+}
+.activity {
+  transition: transform 0.2s ease;
+}
+.btn:focus {
+  outline: 3px solid var(--accent);
+}
